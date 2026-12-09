@@ -1,0 +1,86 @@
+/* ===== CARTAZ (tamanho fixo em px, só a pré-visualização é reduzida) ===== */
+#poster{--bg1:#ffd60a;--bg2:#c62d05;--accent:#e8590c;--ink:#5a1705;--card:#fff8ee;--k:1;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  font-family:Poppins,system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(172deg,var(--bg1) 8%,#ff8a00 48%,var(--bg2) 100%)}
+#poster.a4{width:1240px;height:1754px;padding:34px 70px 34px;gap:26px}
+#poster.sq{width:1080px;height:1080px;padding:18px 36px 18px;gap:16px}
+
+/* Fundo e decoração */
+.bg-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bg-custom{position:absolute;inset:0;background-size:520px;mix-blend-mode:multiply;opacity:.17;pointer-events:none}
+.chili{position:absolute;pointer-events:none;filter:blur(5px);opacity:.9}
+.chili.a{width:250px;left:-95px;top:150px;transform:rotate(18deg)}
+.chili.b{width:290px;right:-105px;bottom:110px;transform:rotate(215deg)}
+.sq .chili{width:180px}
+#poster > header, #poster > section, #poster > footer{position:relative}
+
+/* Cabeçalho */
+.m-head{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sq .m-head{flex-direction:row;justify-content:center;gap:28px;height:150px}
+.m-logo{height:120px;max-width:360px;object-fit:contain}
+.sq .m-logo{height:120px;max-width:220px}
+.m-name{font-weight:700;font-size:26px;letter-spacing:8px;text-transform:uppercase}
+.sq .m-name{font-size:18px;letter-spacing:4px;max-width:260px}
+.m-title{font-family:'Great Vibes',cursive;font-size:170px;line-height:1.15;white-space:nowrap;padding:0 20px}
+.sq .m-title{font-size:112px}
+.m-slogan{font-weight:600;font-size:24px;letter-spacing:5px;text-transform:uppercase}
+.sq .m-slogan{font-size:14px;letter-spacing:3px}
+
+/* Prato do dia */
+.t-wrap{flex:none;display:flex;gap:22px;height:350px;margin-top:20px}
+.sq .t-wrap{height:236px;gap:14px;margin-top:10px}
+.t-dish{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:34px;padding:26px 36px;border-radius:44px;
+  color:#fff;background:linear-gradient(120deg,#7a1c04,#b92f07);border:5px solid var(--bg1);box-shadow:0 20px 34px rgba(80,15,0,.35)}
+.sq .t-dish{gap:22px;padding:14px 24px;border-radius:30px;border-width:4px}
+.t-photo{width:290px;height:290px;flex:none}
+.sq .t-photo{width:200px;height:200px}
+.t-txt{flex:1;min-width:0;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:safe center}
+.t-tag{align-self:flex-start;flex:none;background:var(--bg1);color:var(--ink);font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;border-radius:99px}
+.t-name{flex:none;font-weight:700;text-transform:uppercase;line-height:1.1;font-size:calc(58px * var(--t,1));margin-top:14px}
+.t-desc{flex:none;font-size:calc(24px * var(--t,1));line-height:1.35;margin-top:6px}
+.t-price{flex:none;font-weight:700;color:var(--bg1);font-size:calc(66px * var(--t,1));line-height:1.25;white-space:nowrap}
+.sq .t-tag{font-size:14px;padding:3px 14px}
+.sq .t-name{font-size:calc(38px * var(--t,1));margin-top:6px}
+.sq .t-desc{font-size:calc(16px * var(--t,1));margin-top:2px}
+.sq .t-price{font-size:calc(44px * var(--t,1))}
+/* Com 2 ou 3 pratos do dia: foto em cima, texto em baixo */
+.t-wrap.multi .t-dish{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:14px}
+.t-wrap.multi .t-photo{width:150px;height:150px}
+.t-wrap.multi .t-txt{flex:1;height:auto;min-height:0;width:100%;align-items:center}
+.t-wrap.multi .t-tag{display:none}
+.t-wrap.multi .t-desc{display:none}
+.t-wrap.multi .t-name{font-size:calc(30px * var(--t,1));margin:0}
+.t-wrap.multi .t-price{font-size:calc(40px * var(--t,1))}
+.sq .t-wrap.multi .t-photo{width:104px;height:104px}
+.sq .t-wrap.multi .t-name{font-size:calc(21px * var(--t,1))}
+.sq .t-wrap.multi .t-price{font-size:calc(28px * var(--t,1))}
+
+/* Pratos */
+.m-body{flex:1;min-height:0;display:grid;gap:22px 30px;grid-auto-rows:minmax(0,220px);align-content:space-evenly}
+.sq .m-body{gap:14px 18px;grid-auto-rows:minmax(0,190px)}
+.m-card{display:flex;align-items:center;gap:20px;min-width:0;min-height:0;position:relative;isolation:isolate}
+.m-card.flip{flex-direction:row-reverse;text-align:right}
+.m-card::before{content:'';position:absolute;z-index:-1;inset:6% 0;background:var(--card);border-radius:22px;
+  clip-path:polygon(0 9%,100% 0,100% 91%,0 100%);box-shadow:0 14px 24px rgba(90,25,0,.25)}
+.m-card.flip::before{clip-path:polygon(0 0,100% 9%,100% 100%,0 91%)}
+.m-photo{flex:none;width:var(--ph,150px);height:var(--ph,150px)}
+.m-txt{flex:1;min-width:0;height:84%;overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;padding:0 22px}
+.m-card:not(.flip) .m-txt{padding-left:0}
+.m-card.flip .m-txt{padding-right:0}
+.m-name-dish{flex:none;font-weight:700;text-transform:uppercase;line-height:1.15;font-size:calc(34px * var(--k))}
+.m-price{flex:none;font-weight:700;color:var(--accent);font-size:calc(40px * var(--k));line-height:1.3;white-space:nowrap}
+.sq .m-name-dish{font-size:calc(25px * var(--k))}
+.sq .m-price{font-size:calc(30px * var(--k))}
+.m-body.c3{gap:14px}
+.m-body.c3 .m-card{gap:10px}
+.m-body.c3 .m-txt{padding:0 10px}
+.m-body.c3 .m-card .m-txt{padding-left:0}
+
+/* Foto redonda (ou ícone quando não há foto) */
+.round{border-radius:50%;object-fit:cover;border:7px solid #fff;box-shadow:0 12px 24px rgba(60,10,0,.35);background:#fff}
+.sq .round{border-width:4px}
+div.round{display:flex;align-items:center;justify-content:center;line-height:1;background:radial-gradient(circle,#fff3c4,#ffb000)}
+
+.m-foot{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 40px;font-size:25px;font-weight:600;color:#fff;text-shadow:0 2px 6px rgba(60,10,0,.5)}
+.sq .m-foot{font-size:16px;gap:4px 24px}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Menu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link crossorigin="anonymous" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="css/cartaz.css">
+</head>
+<body class="bg-stone-100 text-stone-800">
+
+<!-- Login: é sempre o primeiro ecrã -->
+<div id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4 bg-stone-900">
+  <form id="login" class="w-full max-w-sm bg-white p-8 rounded-3xl shadow-2xl space-y-4">
+    <div class="text-center space-y-1">
+      <div class="text-5xl">🍽️</div>
+      <h1 class="font-bold text-2xl">Gerador de Menu</h1>
+      <p class="text-sm text-stone-500">Entre para editar o menu do dia</p>
+    </div>
+    <label class="block text-sm font-semibold">E-mail
+      <input name="email" type="email" required autocomplete="username" class="mt-1 w-full border border-stone-300 rounded-lg p-3 font-normal">
+    </label>
+    <label class="block text-sm font-semibold">Palavra-passe
+      <input name="password" type="password" required autocomplete="current-password" class="mt-1 w-full border border-stone-300 rounded-lg p-3 font-normal">
+    </label>
+    <p id="login-error" role="alert" class="text-sm text-red-600"></p>
+    <button class="w-full bg-orange-600 hover:bg-orange-700 text-white rounded-lg p-3 font-semibold">Entrar</button>
+    <p id="demo-hint" class="hidden text-xs text-center text-stone-500">Demonstração: admin@demo.com / admin123</p>
+  </form>
+</div>
+
+<main id="app" style="display:none" class="lg:grid lg:grid-cols-[420px_1fr] lg:h-screen">
+  <aside class="p-4 space-y-4 overflow-y-auto order-2 lg:order-1">
+    <div class="flex justify-between items-center">
+      <h1 class="font-bold text-xl">Editor do menu</h1>
+      <span id="status" class="text-xs text-stone-500"></span>
+      <button id="logout" class="text-sm font-semibold text-red-600">Sair</button>
+    </div>
+    <nav class="grid grid-cols-2 gap-1 bg-stone-200 rounded-xl p-1">
+      <button data-tab="menu" class="tab rounded-lg p-2 text-sm font-semibold bg-white shadow">Menu</button>
+      <button data-tab="today" class="tab rounded-lg p-2 text-sm font-semibold">⭐ Prato do dia</button>
+    </nav>
+
+    <div id="tab-today" class="hidden space-y-4">
+      <label class="block text-sm font-semibold">Dia
+        <input id="day" type="date" class="mt-1 w-full border rounded-lg p-2 font-normal bg-white">
+      </label>
+      <form id="dish-form" class="bg-white rounded-xl p-3 shadow-sm space-y-2">
+        <h2 id="dish-heading" class="font-semibold">Cadastrar prato do dia</h2>
+        <input name="nome" required maxlength="60" placeholder="Nome do prato" aria-label="Nome do prato" class="w-full border rounded-lg p-2 text-sm">
+        <input name="preco" required type="number" min="0" step="any" placeholder="Preço" aria-label="Preço" class="w-full border rounded-lg p-2 text-sm">
+        <input name="descricao" maxlength="90" placeholder="Descrição / acompanhamentos (opcional)" aria-label="Descrição" class="w-full border rounded-lg p-2 text-sm">
+        <label class="block text-sm">Foto (opcional)<input name="ficheiro" type="file" accept="image/*" class="block w-full text-xs mt-1"></label>
+        <button id="dish-submit" class="w-full bg-emerald-600 text-white rounded-lg p-2 font-semibold">Cadastrar</button>
+        <button id="dish-cancel" type="button" class="hidden w-full text-sm text-stone-500">Cancelar edição</button>
+      </form>
+      <div id="dish-list" class="space-y-2"></div>
+    </div>
+
+    <div id="tab-menu" class="space-y-4">
+    <div id="editor" class="space-y-4"></div>
+    <button id="add-item" class="w-full border-2 border-dashed border-stone-300 rounded-xl p-3 font-semibold">+ Prato</button>
+    <button id="save" class="w-full bg-emerald-600 text-white rounded-xl p-3 font-semibold sticky bottom-0">Guardar menu</button>
+    </div>
+  </aside>
+
+  <section class="p-4 flex flex-col gap-3 order-1 lg:order-2 min-h-0 bg-stone-200">
+    <div class="flex flex-wrap gap-2 justify-center">
+      <button data-format="a4" class="fmt px-4 py-2 rounded-lg font-semibold">A4</button>
+      <button data-format="sq" class="fmt px-4 py-2 rounded-lg font-semibold">1080×1080</button>
+      <button id="png" class="px-4 py-2 rounded-lg bg-orange-600 text-white font-semibold">Baixar PNG</button>
+      <button id="pdf" class="px-4 py-2 rounded-lg bg-stone-900 text-white font-semibold">Baixar PDF A4</button>
+    </div>
+    <div id="stage" class="h-[70vh] lg:h-auto lg:flex-1 min-h-0 overflow-hidden flex justify-center items-start">
+      <div id="frame" class="relative shadow-2xl overflow-hidden">
+        <div id="scaler" class="origin-top-left"><div id="poster" class="a4"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- A ordem importa -->
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cartaz.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/pratos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
